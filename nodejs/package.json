@@ -2,7 +2,7 @@
   "name": "ZendApplication",
   "version": "1.0.0",
   "description": "ZendApplicationfor NodeJS",
-  "repository": "https://github.com/awslabs/aws-sam-cli/tree/develop/samcli/local/init/templates/cookiecutter-aws-sam-hello-nodejs",
+  "repository": "https://github.com/bls20AWS/severless-ticket-sentiment-analysys-and-automated-esculation",
   "author": "SAM CLI",
   "license": "MIT",
   "dependencies": {
