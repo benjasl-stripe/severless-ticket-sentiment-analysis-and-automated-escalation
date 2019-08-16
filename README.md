@@ -1,4 +1,4 @@
-# Serverless Event Bridge Zendesk integration
+# Automated ticket analysis and esculation
 
 The Serverless ticket sentiment analysys and automated esculation example "listens" for a Ticket creation event from Zendesk, analyses the ticket for a negative sentiment then automatically tags the ticket accordingly and envokes an automated workflow that esculates the ticket's priority according to customized SLA wait times.
 
