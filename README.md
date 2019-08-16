@@ -1,6 +1,6 @@
-# Serverless Form Handler
+# Serverless Event Bridge Zendesk integration
 
-The Serverless ticket sentiment analysys and automated esculation example "listens" for a Ticket creation event from Zendesk, analyses the ticket for a negative sentiment, automatically tags the ticket accordingly and then envokes an automated workflow, that esculates the ticket's priority according to customized SLA wait times.
+The Serverless ticket sentiment analysys and automated esculation example "listens" for a Ticket creation event from Zendesk, analyses the ticket for a negative sentiment then automatically tags the ticket accordingly and envokes an automated workflow that esculates the ticket's priority according to customized SLA wait times.
 
 Important: this application uses various AWS services and there are costs associated with these services after the Free Tier usage - please see the [AWS  pricing page](https://aws.amazon.com/pricing/) for details.  This applicaiton also requires a Zendesk account.
 
@@ -16,7 +16,7 @@ Important: this application uses various AWS services and there are costs associ
 │   └── package.json                <-- NodeJS dependencies and scripts
 ├── template.yml                    <-- SAM template
 ├── buildspec.yml                   <-- CodeBuild template
-├── LICENSE                         <-- MIT license file
+├── LICENSE                         <-- MIT license fileghjgh
 ```
 
 ## Requirements
@@ -32,7 +32,9 @@ Important: this application uses various AWS services and there are costs associ
 
 ## Parameter Details
 
-* Validated email: provided an email address that has been validated in the Amazon SES service in the same region when you are deploying this application. For instructions on how to validate an email in SES, see [this page](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/verify-email-addresses-procedure.html).
+* SLA1Waits: provide a level 1 wait time for tickets that has priotiry status "normal"
+* SLA2Waits: provide a level 2 wait time for tickets that has priotiry status "High"
+* SLA3Waits: provide a level 1 wait time for tickets that has priotiry status "Urgent"
 
 ## Using this Application
 
