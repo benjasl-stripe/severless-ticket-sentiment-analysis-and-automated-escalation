@@ -12,7 +12,7 @@ Important: this application uses various AWS services and there are costs associ
 ├── nodejs                          <-- dir for the node applicaiton
 │   └── lambdas                     <-- dir for the lambda functions
 │   │   └── getFullTicket.js        <-- lambda function, uses Zendesk API to return Full ticket data
-│   │   └── getSentiment.js         <-- lambda function, envoked Comprehend:DetectSentiment 
+│   │   └── getSentiment.js         <-- lambda function, envokes Comprehend:DetectSentiment 
 │   │   └── setPriority.js          <-- lambda function, uses Zendesk api to update ticket priority
 │   │   └── setTags.js              <-- lambda function, uses Zendesk api to update ticket tags
 │   └── package.json                <-- NodeJS dependencies and scripts
