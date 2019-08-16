@@ -12,12 +12,12 @@ Metadata:
     Description: This application analyses Zendesk tickets for negative sentiment categorises them as such and applies an automated customizable esculation timesframe.
     Author: Ben Smith
     SpdxLicenseId: MIT-0
-    LicenseUrl: https://github.com/bls20AWS/demo-eventBridge-Zendesk/blob/master/license.txt
+    LicenseUrl: https://github.com/bls20AWS/severless-ticket-sentiment-analysys-and-automated-esculation/license.txt
     ReadmeUrl: README.md
     Labels: ['zendesk', 'moderation', 'sentiment', 'lambda','event Bridge','step functions']
-    HomePageUrl: https://github.com/bls20AWS/demo-eventBridge-Zendesk
+    HomePageUrl: https://github.com/bls20AWS/severless-ticket-sentiment-analysys-and-automated-esculation
     SemanticVersion: 1.0.0
-    SourceCodeUrl: https://github.com/bls20AWS/demo-eventBridge-Zendesk/tree/1.0.0
+    SourceCodeUrl: https://github.com/bls20AWS/severless-ticket-sentiment-analysys-and-automated-esculation/tree/1.0.0
 
   
 ##########################################################################
