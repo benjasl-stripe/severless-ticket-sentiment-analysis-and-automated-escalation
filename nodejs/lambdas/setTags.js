@@ -4,7 +4,7 @@ exports.handler = async (event) => {
             try {
                 const res = await axios({
                     method:"post",
-                    url:`https://${process.env.ZenDeskDomain}.com/api/v2/tickets/${event.id}.json`,
+                    url:`https://${process.env.ZenDeskDomain}.com/api/v2/tickets/${event.id}/tags.json`,
                     auth:{
                         username: `${process.env.ZenDeskUsername}/token`,
                         password: process.env.ZenDeskPassword
