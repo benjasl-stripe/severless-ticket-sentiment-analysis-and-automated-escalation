@@ -1,0 +1,213 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform:
+- AWS::Serverless-2016-10-31
+- AWS::CodeStar
+Description: 'sam-app
+
+  Sample SAM Template for sam-app
+
+  '
+Parameters:
+  ProjectId:
+    Type: String
+    Description: AWS CodeStar projectID used to associate new resources to team members
+  CodeDeployRole:
+    Type: String
+    Description: IAM role to allow AWS CodeDeploy to manage deployment of AWS Lambda
+      functions
+  Stage:
+    Type: String
+    Description: The name for a project pipeline stage, such as Staging or Prod, for
+      which resources are provisioned and deployed.
+    Default: ''
+  ZenDeskUsername:
+    Description: Your agent username that will connect to the Zedesk API
+    Type: String
+    Default: ZenDeskUsername
+  ZenDeskToken:
+    Description: Your API Token
+    Type: String
+    Default: ZenDeskToken
+  ZenDeskDomain:
+    Description: Your Unique Zendesk Domain name (excluding https:// and .com)
+    Type: String
+    Default: ZenDeskDomain
+  SLA3Waits:
+    Description: Urgent priority SLA wait time
+    Type: String
+    Default: 120
+  SLA2Waits:
+    Description: High priority SLA wait time
+    Type: String
+    Default: 120
+  SLA1Waits:
+    Description: Normal priority SLA wait time
+    Type: String
+    Default: 120
+Globals:
+  Function:
+    AutoPublishAlias: live
+    DeploymentPreference:
+      Enabled: true
+      Type: Canary10Percent5Minutes
+      Role:
+        Ref: CodeDeployRole
+Resources:
+  ZenDeskDemoGetFullTicket:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: s3://zendebentbridgedemo/91743445813a82be7fd51e678cedbde8
+      Handler: lambdas/getFullTicket.handler
+      Runtime: nodejs10.x
+      Role:
+        Fn::GetAtt:
+        - LambdaExecutionRole
+        - Arn
+      Environment:
+        Variables:
+          ZenDeskUsername:
+            Ref: ZenDeskUsername
+          ZenDeskPassword:
+            Ref: ZenDeskToken
+          ZenDeskDomain:
+            Ref: ZenDeskDomain
+  ZenDeskDemoGetSentiment:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: s3://zendebentbridgedemo/91743445813a82be7fd51e678cedbde8
+      Handler: lambdas/getSentiment.handler
+      Runtime: nodejs10.x
+      Role:
+        Fn::GetAtt:
+        - LambdaExecutionRole
+        - Arn
+      Environment: null
+  ZenDeskDemoSetTags:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: s3://zendebentbridgedemo/91743445813a82be7fd51e678cedbde8
+      Handler: lambdas/setTags.handler
+      Runtime: nodejs10.x
+      Role:
+        Fn::GetAtt:
+        - LambdaExecutionRole
+        - Arn
+      Environment:
+        Variables:
+          ZenDeskUsername:
+            Ref: ZenDeskUsername
+          ZenDeskPassword:
+            Ref: ZenDeskToken
+          ZenDeskDomain:
+            Ref: ZenDeskDomain
+  ZenDeskDemoSetPriority:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: s3://zendebentbridgedemo/91743445813a82be7fd51e678cedbde8
+      Handler: lambdas/setPriority.handler
+      Runtime: nodejs10.x
+      Role:
+        Fn::GetAtt:
+        - LambdaExecutionRole
+        - Arn
+      Environment:
+        Variables:
+          ZenDeskUsername:
+            Ref: ZenDeskUsername
+          ZenDeskPassword:
+            Ref: ZenDeskToken
+          ZenDeskDomain:
+            Ref: ZenDeskDomain
+  ZendDemoStateMachine:
+    Type: AWS::StepFunctions::StateMachine
+    Properties:
+      DefinitionString:
+        Fn::Sub: "{\n   \"Comment\": \"Understand the ticket sentiment, apply tags\
+          \ and check back when answers to ensure SLA's are met\",\n   \"StartAt\"\
+          : \"GetSentiment\",\n   \"States\": {\n     \"GetSentiment\": {\n      \
+          \ \"Type\": \"Task\",\n       \"Resource\": \"${ZenDeskDemoGetSentiment.Arn}\"\
+          ,\n       \"InputPath\": \"$.detail.ticket_event.ticket.raw_subject\",\n\
+          \       \"ResultPath\": \"$.detail.ticket_event.ticket.sentiment\",\n  \
+          \     \"OutputPath\": \"$.detail.ticket_event.ticket\",\n       \"Next\"\
+          : \"isNegative\"\n     },\n     \"isNegative\": {\n       \"Type\" : \"\
+          Choice\",\n       \"Choices\": [\n         {\n           \"Variable\": \"\
+          $.sentiment.Sentiment\",\n           \"StringEquals\": \"NEGATIVE\",\n \
+          \          \"Next\": \"FullTicketInfo\"\n         }\n       ],\n       \"\
+          Default\": \"ClosedOrNotNegative\"\n     },\n     \n     \"FullTicketInfo\"\
+          : {\n       \"Type\" : \"Task\",\n       \"Resource\": \"${ZenDeskDemoGetFullTicket.Arn}\"\
+          ,\n       \"InputPath\":  \"$\",\n       \"ResultPath\": \"$\",\n      \
+          \ \"Next\": \"setTags\"\n     },\n \n     \"setTags\": {\n       \"Type\"\
+          \ : \"Task\",\n       \"Resource\": \"${ZenDeskDemoSetTags.Arn}\",\n   \
+          \    \"ResultPath\": \"$.event.detail.ticket_event.ticket\",\n       \"\
+          Next\": \"isClosed\"\n     },\n     \n     \n  \"GetSLAWaitTime\": {\n \
+          \      \"Type\" : \"Choice\",\n       \"Choices\": [\n         {\n     \
+          \      \"Variable\": \"$.priority\",\n           \"StringEquals\": \"normal\"\
+          ,\n           \"Next\": \"waitSLA2\"\n         },\n         {\n        \
+          \   \"Variable\": \"$.priority\",\n           \"StringEquals\": \"high\"\
+          ,\n           \"Next\": \"waitSLA3\"\n         },\n         {\n        \
+          \   \"Variable\": \"$.priority\",\n           \"StringEquals\": \"urgent\"\
+          ,\n           \"Next\": \"FinalEsculationState\"\n         }\n       ],\n\
+          \        \"Default\": \"waitSLA1\"\n        \n     },\n     \n     \n  \
+          \  \"FinalEsculationState\": {\n            \"Comment\" : \"Ticket cannot\
+          \ be esculated further\",\n            \"Type\": \"Succeed\"\n        },\n\
+          \     \n     \"EsculatePriority\": {\n         \"Type\" : \"Task\",\n  \
+          \       \"Resource\": \"${ZenDeskDemoSetPriority.Arn}\",\n         \"InputPath\"\
+          :  \"$\",\n         \"ResultPath\": \"$\",\n         \"Next\": \"isClosed\"\
+          \n     },\n\n     \"waitSLA1\": {\n         \"Type\": \"Wait\",\n      \
+          \   \"Seconds\": ${SLA1Waits},\n         \"Next\": \"EsculatePriority\"\n\
+          \       },\n       \n       \"waitSLA2\": {\n         \"Type\": \"Wait\"\
+          ,\n         \"Seconds\": ${SLA2Waits},\n         \"Next\": \"EsculatePriority\"\
+          \n       },\n       \n       \n       \"waitSLA3\": {\n         \"Type\"\
+          : \"Wait\",\n         \"Seconds\":${SLA3Waits},\n         \"Next\": \"EsculatePriority\"\
+          \n       },\n\n     \"isClosed\": {\n       \"Type\" : \"Choice\",\n   \
+          \    \"Choices\": [\n         {\n           \"Variable\": \"$.status\",\n\
+          \           \"StringEquals\": \"open\",\n           \"Next\": \"GetSLAWaitTime\"\
+          \n         }\n       ],\n       \"Default\": \"ClosedOrNotNegative\"\n \
+          \    },\n    \n     \"ClosedOrNotNegative\": {\n         \"Type\": \"Pass\"\
+          ,\n         \"Result\": {\n           \"x-datum\": 0.381018,\n         \
+          \  \"y-datum\": 622.2269926397355\n         },\n         \"ResultPath\"\
+          : \"$.coords\",\n         \"End\": true\n       }\n                    \
+          \       \n   }\n }\n"
+      RoleArn:
+        Fn::GetAtt:
+        - StatesExecutionRole
+        - Arn
+  LambdaExecutionRole:
+    Description: Creating service role in IAM for AWS Lambda
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName:
+        Fn::Sub: CodeStar-${ProjectId}-Execution${Stage}
+      AssumeRolePolicyDocument:
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service:
+            - lambda.amazonaws.com
+          Action: sts:AssumeRole
+      Path: /
+      ManagedPolicyArns:
+      - Fn::Sub: arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      - Fn::Sub: arn:${AWS::Partition}:iam::aws:policy/ComprehendFullAccess
+  StatesExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service:
+            - Fn::Sub: states.${AWS::Region}.amazonaws.com
+          Action: sts:AssumeRole
+      Path: /
+      Policies:
+      - PolicyName: StatesExecutionPolicy
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action:
+            - lambda:InvokeFunction
+            - comprehend:DetectSentiment
+            Resource: '*'
