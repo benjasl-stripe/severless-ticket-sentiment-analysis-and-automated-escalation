@@ -4,8 +4,7 @@ phases:
   install:
     commands:
       # Install dependencies needed for running tests
-      - cd nodejs && npm install
-      
+      - npm install
       # Upgrade AWS CLI to the latest version
       - pip install --upgrade awscli
   pre_build:
