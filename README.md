@@ -1,5 +1,7 @@
 # Automated ticket analysis and esculation
 
+![Zendesk Ticket](images/zendeskExample1.png)
+
 The Serverless ticket sentiment analysys and automated esculation example "listens" for a Ticket creation event from Zendesk, analyses the ticket for a negative sentiment then automatically tags the ticket accordingly and envokes an automated workflow that esculates the ticket's priority according to customized SLA wait times.
 
 Important: this application uses various AWS services and there are costs associated with these services after the Free Tier usage - please see the [AWS  pricing page](https://aws.amazon.com/pricing/) for details.  This applicaiton also requires a Zendesk account.
@@ -26,8 +28,8 @@ Important: this application uses various AWS services and there are costs associ
 ## Installation Instructions
 
 1. [Create an AWS account](https://portal.aws.amazon.com/gp/aws/developer/registration/index.html) if you do not already have one and login.
-1. Go to the app's page on the [Serverless Application Repository](https://serverlessrepo.aws.amazon.com/applications/) and click "Deploy"
-1. Provide the required app parameters (see parameter details below) and click "Deploy"
+2. Go to the app's page on the [Serverless Application Repository](https://serverlessrepo.aws.amazon.com/applications/) and click "Deploy"
+3. Provide the required app parameters (see parameter details below) and click "Deploy"
 
 ## Parameter Details
 ### Esculation Wait time parameters
@@ -41,8 +43,9 @@ Important: this application uses various AWS services and there are costs associ
 *   `ZenDeskTokenKey`: Your Zendesk API Token
 *   `ZenDeskDomainKey`: Your Unique Zendesk Domain name (excluding https:// and .com)
 
-
 ## How it works
+
+![Step Functions Ticket](images/stepFunctionExample1.png)
 
 * This applicaiton deploys 4 lambda functions that are orchestrated via a single step function.
 * The step function's execution is triggered when a ticket is created, via an event bridge integration with Zendesk.
