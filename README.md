@@ -1,6 +1,6 @@
 # Automated ticket analysis and esculation
 
-![Zendesk Ticket](images/zendeskExample1.png)
+![Zendesk Ticket](screenshots/zendeskExample1.png)
 
 - [Automated ticket analysis and esculation](#automated-ticket-analysis-and-esculation)
 - [Intro](#intro)
@@ -22,10 +22,11 @@ Important: this application uses various AWS services and there are costs associ
 ```bash
 .
 ├── README.MD                       <-- This instructions file
+├── screenshots                     <-- Screenshots
 ├── nodejs                          <-- dir for the node applicaiton
 │   └── lambdas                     <-- dir for the lambda functions
 │   │   └── getFullTicket.js        <-- lambda function, uses Zendesk API to return Full ticket data
-│   │   └── getSentiment.js         <-- lambda function, envokes Comprehend:DetectSentiment 
+│   │   └── getSentiment.js         <-- lambda function, envokes Comprehend:DetectSentiment
 │   │   └── setPriority.js          <-- lambda function, uses Zendesk api to update ticket priority
 │   │   └── setTags.js              <-- lambda function, uses Zendesk api to update ticket tags
 │   └── package.json                <-- NodeJS dependencies and scripts
@@ -36,7 +37,7 @@ Important: this application uses various AWS services and there are costs associ
 
 ## Requirements
 
-* AWS CLI already configured with Administrator permission
+- AWS CLI already configured with Administrator permission
 
 ## Installation Instructions
 
@@ -59,20 +60,20 @@ Important: this application uses various AWS services and there are costs associ
 
 ## How it works
 
-![Step Functions Ticket](images/stepFunctionExample1.png)
+![Step Functions Ticket](screenshots/stepFunctionExample1.png)
 
-* This applicaiton deploys 4 lambda functions that are orchestrated via a single step function.
-* The step function's execution is triggered when a ticket is created via an event bridge integration with Zendesk.
-* First the ticket's subject is a anlysed for negative sentiment using AWS Comprehend.  
-* If it is found to be negative, then an API call is made to Zendesk to retrieve the ticket's full metadata.
-* A tag `negative` is applied to the ticket.
-* The ticket now enters the esculation loop, if the ticket is not closed it's `priority` is esculated after each wait time is reached.
-* The step funtion exits when the ticket is closed, or the final esculation `urgent` wait time has passed.
+- This applicaiton deploys 4 lambda functions that are orchestrated via a single step function.
+- The step function's execution is triggered when a ticket is created via an event bridge integration with Zendesk.
+- First the ticket's subject is a anlysed for negative sentiment uing AWS Comprehend.  
+- If it is found to be negative, then an API call is made to Zendesk to retrieve the ticket's full metadata.
+- A tag `negative` is applied to the ticket.
+- The ticket now enters the esculation loop, if the ticket is not closed it's `priority` is esculated after each wait time is reached.
+- The step funtion exits when the ticket is closed, or the final esculation `urgent` wait time has passed.
 
 ## Set up
 
-* Deploy this serverless application with your Zendesk credentials and SLA wait times.
-* Create a Zendesk Event Bus with Event Bridge (instructions below).
+- Deploy this serverless application with your Zendesk credentials and SLA wait times.
+- Create a Zendesk Event Bus with Event Bridge (instructions below).
 
 ## Running the application
 
@@ -80,19 +81,16 @@ Once set up is complete, simply create a ticket in Zendesk and see it's tag and 
 
 ## Integrating Zeddesk with Event Bridge
 
-*   Follow these instructions to create a Zendesk Event bus.
-*   Create a new Rule for the evnt bus.
-    * Select Partner integation > Select Zendesk
-    * Edit the event pattern with the JSON script below:
-       `  
+- Follow these instructions to create a Zendesk Event bus.
+  Create a new Rule for the evnt bus.
+    - Select Partner integation > Select Zendesk
+    - Edit the event pattern with the JSON script below:
+         `
         {
             "event-type":"2345678"
-            }
-         `
-
-        
-  * Make sure the rule is enabled.
-
+        }
+        `
+  - Make sure the rule is enabled.
 
 Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved.
 

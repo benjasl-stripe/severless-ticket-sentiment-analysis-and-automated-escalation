@@ -9,7 +9,7 @@ Description: >
 Metadata:
   AWS::ServerlessRepo::Application:
     Name: Zendesk Event Bridge integration
-    Description: This application analyses Zendesk tickets for negative sentiment categorises them as such and applies an automated customizable esculation timesframe.
+    Description: This application analyses Zendesk tickets for negative sentiment categorises them as such and applies an automated customizable esculation timeframe.
     Author: Ben Smith
     SpdxLicenseId: MIT-0
     LicenseUrl: LICENSE
@@ -21,7 +21,7 @@ Metadata:
 
   
 ##########################################################################
-#  Code Star Params                                                     #
+#  Code Star Params                                                      #
 ##########################################################################
 Parameters:
   ProjectId:
@@ -34,26 +34,24 @@ Parameters:
     Type: String
     Description: The name for a project pipeline stage, such as Staging or Prod, for which resources are provisioned and deployed.
     Default: ''
-    
-    
 ##########################################################################
-#  Lambda Environment Params                                             #
+#  Lambda Environment Params: Zendesk Integration                        #
 ########################################################################## 
   ZenDeskUsernameKey:
     Description: Your agent username that will connect to the Zedesk API
     Type: AWS::SSM::Parameter::Value<String>
     Default: ZenDeskUsername
-
   ZenDeskTokenKey:
     Description: Your API Token
     Type: AWS::SSM::Parameter::Value<String>
     Default: ZenDeskToken
-
   ZenDeskDomainKey:
     Description: Your Unique Zendesk Domain name (excluding https:// and .com)
     Type: AWS::SSM::Parameter::Value<String>
     Default: ZenDeskDomain
-
+##########################################################################
+#  Lambda Environment Params : Esculation times                          #
+########################################################################## 
   SLANUrgentWait:
     Description: Urgent priority SLA wait time
     Type: String
@@ -66,8 +64,6 @@ Parameters:
     Description: Normal priority SLA wait time
     Type: String
     Default: 120
-    
-
 
 Globals:
   Function:
@@ -78,6 +74,9 @@ Globals:
       Role: !Ref CodeDeployRole
 
 Resources:
+##########################################################################
+#  Lambda Functions                                                      #
+##########################################################################
     ZenDeskDemoGetFullTicket:
         Type: AWS::Serverless::Function # Function Resource: 
         Properties:
@@ -133,12 +132,10 @@ Resources:
                 Variables:
                     ZenDeskUsername: !Ref ZenDeskUsernameKey
                     ZenDeskPassword: !Ref ZenDeskTokenKey
-                    ZenDeskDomain: !Ref ZenDeskDomainKey
-                    
+                    ZenDeskDomain: !Ref ZenDeskDomainKey                   
 ##########################################################################
-#   STEP FUNCTIONS - State machine                                       #
+#   STEP FUNCTION                                                        #
 ##########################################################################
-   
     ZendDemoStateMachine:
       Type: "AWS::StepFunctions::StateMachine"
       Properties:
