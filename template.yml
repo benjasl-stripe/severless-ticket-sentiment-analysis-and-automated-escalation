@@ -54,15 +54,15 @@ Parameters:
     Type: AWS::SSM::Parameter::Value<String>
     Default: ZenDeskDomain
 
-  SLA3Waits:
+  SLANUrgentWait:
     Description: Urgent priority SLA wait time
     Type: String
     Default: 120
-  SLA2Waits:
+  SLAHighlWait:
     Description: High priority SLA wait time
     Type: String
     Default: 120
-  SLA1Waits:
+  SLANormalWait:
     Description: Normal priority SLA wait time
     Type: String
     Default: 120
@@ -220,22 +220,22 @@ Resources:
                          "Next": "isClosed"
                      },
 
-                     "waitSLA1": {
+                     "SLANormalWait": {
                          "Type": "Wait",
-                         "Seconds": ${SLA1Waits},
+                         "Seconds": ${SLANormalWait},
                          "Next": "EsculatePriority"
                        },
                        
-                       "waitSLA2": {
+                       "SLAHighWait": {
                          "Type": "Wait",
-                         "Seconds": ${SLA2Waits},
+                         "Seconds": ${SLAHighWait},
                          "Next": "EsculatePriority"
                        },
                        
                        
-                       "waitSLA3": {
+                       "SLAUrgentWait": {
                          "Type": "Wait",
-                         "Seconds":${SLA3Waits},
+                         "Seconds":${SLAUrgentWait},
                          "Next": "EsculatePriority"
                        },
 
