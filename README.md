@@ -51,7 +51,7 @@ Important: this application uses various AWS services and there are costs associ
 
 * `SLANormalWait`: provide a level 1 wait time for tickets that has priotiry status "normal"
 * `SLAHighWait`: provide a level 2 wait time for tickets that has priotiry status "High"
-* `SLAUrgentWait`: provide a level 1 wait time for tickets that has priotiry status "Urgent"
+* `SLAUrgentWait`: provide a level 3 wait time for tickets that has priotiry status "Urgent"
 
 ### Zendesk Integration parameters
 *   `ZenDeskUsernameKey`: Your Zendesk agent username that will connect to the Zedesk API
@@ -83,7 +83,7 @@ Once set up is complete, simply create a ticket in Zendesk and see it's tag and 
 
 - Follow these instructions to create a Zendesk Event bus.
 - ![connect Zendesk to aws Eventbridge](https://support.zendesk.com/hc/en-us/community/posts/360033236454-Sending-Zendesk-events-to-Amazon-EventBridge-)
-  Create a new Rule for the evnt bus.
+  Create a new Rule for the event bus.
     - Select Partner integation > Select Zendesk
     - Edit the event pattern with the JSON script below:
          `
