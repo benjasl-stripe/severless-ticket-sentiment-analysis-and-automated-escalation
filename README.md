@@ -82,6 +82,7 @@ Once set up is complete, simply create a ticket in Zendesk and see it's tag and 
 ## Integrating Zeddesk with Event Bridge
 
 - Follow these instructions to create a Zendesk Event bus.
+- ![connect Zendesk to aws Eventbridge](https://support.zendesk.com/hc/en-us/community/posts/360033236454-Sending-Zendesk-events-to-Amazon-EventBridge-)
   Create a new Rule for the evnt bus.
     - Select Partner integation > Select Zendesk
     - Edit the event pattern with the JSON script below:
