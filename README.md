@@ -57,7 +57,7 @@ Important: this application uses various AWS services and there are costs associ
 *   `ZenDeskUsernameKey`: Your Zendesk agent username that will connect to the Zedesk API
 *   `ZenDeskTokenKey`: Your Zendesk API Token
 *   `ZenDeskDomainKey`: Your Unique Zendesk Domain name (excluding https:// and .com)
-for instructions on where to find these go to ![Integrating Zeddesk with Event Bridge](https://github.com/bls20AWS/severless-ticket-sentiment-analysys-and-automated-esculation#integrating-zeddesk-with-event-bridge)
+for instructions on where to find these go to [Integrating Zeddesk with Event Bridge](https://github.com/bls20AWS/severless-ticket-sentiment-analysys-and-automated-esculation#integrating-zeddesk-with-event-bridge)
 
 ## How it works
 
@@ -83,7 +83,7 @@ Once set up is complete, simply create a ticket in Zendesk and see it's tag and 
 ## Integrating Zeddesk with Event Bridge
 
 - Follow these instructions to create a Zendesk Event bus.
-- ![connect Zendesk to aws Eventbridge](https://support.zendesk.com/hc/en-us/community/posts/360033236454-Sending-Zendesk-events-to-Amazon-EventBridge-)
+- [connect Zendesk to aws Eventbridge](https://support.zendesk.com/hc/en-us/community/posts/360033236454-Sending-Zendesk-events-to-Amazon-EventBridge-)
   Create a new Rule for the event bus.
     - Select Partner integation > Select Zendesk
     - Edit the event pattern with the JSON script below:
