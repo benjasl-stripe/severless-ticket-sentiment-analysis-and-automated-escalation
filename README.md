@@ -87,16 +87,16 @@ Once set up is complete, simply create a ticket in Zendesk and see it's tag and 
   Create a new Rule for the event bus.
     - Select Partner integation > Select Zendesk
     - Edit the event pattern with the JSON script below:
-         `
+         ```javascript
         {
-        "account": [
-            "{YourAccountNumber}"
-        ],
-        "detail-type": [
-            "Support Ticket: Ticket Created"
-        ]
+            "account": [
+                "{YourAccountNumber}"
+            ],
+            "detail-type": [
+                "Support Ticket: Ticket Created"
+            ]
         }
-        `
+        ```
   - Make sure the rule is enabled.
 
 Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved.
