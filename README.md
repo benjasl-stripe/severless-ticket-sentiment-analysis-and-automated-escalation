@@ -89,7 +89,12 @@ Once set up is complete, simply create a ticket in Zendesk and see it's tag and 
     - Edit the event pattern with the JSON script below:
          `
         {
-            "event-type":"2345678"
+        "account": [
+            "{YourAccountNumber}"
+        ],
+        "detail-type": [
+            "Support Ticket: Ticket Created"
+        ]
         }
         `
   - Make sure the rule is enabled.
