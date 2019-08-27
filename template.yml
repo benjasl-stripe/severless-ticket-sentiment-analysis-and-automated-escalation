@@ -186,12 +186,12 @@ Resources:
                          {
                            "Variable": "$.priority",
                            "StringEquals": "normal",
-                           "Next": "waitSLA2"
+                           "Next": "SLAHighWait"
                          },
                          {
                            "Variable": "$.priority",
                            "StringEquals": "high",
-                           "Next": "waitSLA3"
+                           "Next": "SLAUrgentWait"
                          },
                          {
                            "Variable": "$.priority",
@@ -199,7 +199,7 @@ Resources:
                            "Next": "FinalEscalationState"
                          }
                        ],
-                        "Default": "waitSLA1"
+                        "Default": "SLANormalWait"
                         
                      },
                      
