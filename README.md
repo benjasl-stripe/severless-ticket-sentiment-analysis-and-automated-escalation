@@ -1,38 +1,38 @@
-# Automated ticket analysis and esculation
+# Automated ticket analysis and escalation
 
 ![Zendesk Ticket](screenshots/zendeskExample1.png)
 
-- [Automated ticket analysis and esculation](#automated-ticket-analysis-and-esculation)
+- [Automated ticket analysis and escalation](#automated-ticket-analysis-and-escalation)
 - [Intro](#intro)
   - [Requirements](#requirements)
   - [Installation Instructions](#installation-instructions)
   - [Parameter Details](#parameter-details)
-    - [Esculation Wait time parameters](#esculation-wait-time-parameters)
+    - [Escalation Wait time parameters](#escalation-wait-time-parameters)
     - [Zendesk Integration parameters](#zendesk-integration-parameters)
   - [How it works](#how-it-works)
   - [Set up](#set-up)
   - [Running the application](#running-the-application)
-  - [Integrating Zeddesk with Event Bridge](#integrating-zeddesk-with-event-bridge)
+  - [Integrating Zendesk with Event Bridge](#integrating-zendesk-with-event-bridge)
 
 # Intro
-Use Event Bridge to integrate Zendesk with AWS for automated ticket analysis and esculation.  This application "listens" for a ticket creation event from Zendesk, analyses the ticket for negative sentiment, tags the ticket accordingly and envokes an automated workflow that esculates the ticket's priority according to your SLA wait times.
+Use Event Bridge to integrate Zendesk with AWS for automated ticket analysis and escalation.  This application "listens" for a ticket creation event from Zendesk, analyses the ticket for negative sentiment, tags the ticket accordingly and invokes an automated workflow that escalates the ticket's priority according to your SLA wait times.
 
-Important: this application uses various AWS services and there are costs associated with these services after the Free Tier usage - please see the [AWS  pricing page](https://aws.amazon.com/pricing/) for details.  This applicaiton also requires a Zendesk account.
+Important: this application uses various AWS services and there are costs associated with these services after the Free Tier usage - please see the [AWS  pricing page](https://aws.amazon.com/pricing/) for details.  This application also requires a Zendesk account.
 
 ```bash
 .
 ├── README.MD                       <-- This instructions file
 ├── screenshots                     <-- Screenshots
-├── nodejs                          <-- dir for the node applicaiton
+├── nodejs                          <-- dir for the node application
 │   └── lambdas                     <-- dir for the lambda functions
 │   │   └── getFullTicket.js        <-- lambda function, uses Zendesk API to return Full ticket data
-│   │   └── getSentiment.js         <-- lambda function, envokes Comprehend:DetectSentiment
+│   │   └── getSentiment.js         <-- lambda function, invokes Comprehend:DetectSentiment
 │   │   └── setPriority.js          <-- lambda function, uses Zendesk api to update ticket priority
 │   │   └── setTags.js              <-- lambda function, uses Zendesk api to update ticket tags
 │   └── package.json                <-- NodeJS dependencies and scripts
 ├── template.yml                    <-- SAM template
 ├── buildspec.yml                   <-- CodeBuild template
-├── LICENSE                         <-- MIT license fileghjgh
+├── LICENSE                         <-- MIT license file
 ```
 
 ## Requirements
@@ -47,29 +47,29 @@ Important: this application uses various AWS services and there are costs associ
 4. Provide the required app parameters (see parameter details below) and click "Deploy"
 
 ## Parameter Details
-### Esculation Wait time parameters
+### Escalation Wait time parameters
 
-* `SLANormalWait`: provide a level 1 wait time for tickets that has priotiry status "normal"
-* `SLAHighWait`: provide a level 2 wait time for tickets that has priotiry status "High"
-* `SLAUrgentWait`: provide a level 3 wait time for tickets that has priotiry status "Urgent"
+* `SLANormalWait`: provide a level 1 wait time for tickets that has priority status "normal"
+* `SLAHighWait`: provide a level 2 wait time for tickets that has priority status "High"
+* `SLAUrgentWait`: provide a level 3 wait time for tickets that has priority status "Urgent"
 
 ### Zendesk Integration parameters
 *   `ZenDeskUsernameKey`: Your Zendesk agent username that will connect to the Zedesk API
 *   `ZenDeskTokenKey`: Your Zendesk API Token
 *   `ZenDeskDomainKey`: Your Unique Zendesk Domain name (excluding https:// and .com)
-for instructions on where to find these go to [Integrating Zeddesk with Event Bridge](https://github.com/bls20AWS/severless-ticket-sentiment-analysys-and-automated-esculation#integrating-zeddesk-with-event-bridge)
+for instructions on where to find these go to [Integrating Zendesk with Event Bridge](https://github.com/bls20AWS/severless-ticket-sentiment-analysys-and-automated-escalation#integrating-zeddesk-with-event-bridge)
 
 ## How it works
 
 ![Step Functions Ticket](screenshots/stepFunctionExample1.png)
 
-- This applicaiton deploys 4 lambda functions that are orchestrated via a single step function.
+- This application deploys 4 lambda functions that are orchestrated via a single step function.
 - The step function's execution is triggered when a ticket is created via an event bridge integration with Zendesk.
-- First the ticket's subject is a anlysed for negative sentiment uing AWS Comprehend.  
+- First the ticket's subject is a analysed for negative sentiment using AWS Comprehend.  
 - If it is found to be negative, then an API call is made to Zendesk to retrieve the ticket's full metadata.
 - A tag `negative` is applied to the ticket.
-- The ticket now enters the esculation loop, if the ticket is not closed it's `priority` is esculated after each wait time is reached.
-- The step funtion exits when the ticket is closed, or the final esculation `urgent` wait time has passed.
+- The ticket now enters the escalation loop, if the ticket is not closed it's `priority` is escalated after each wait time is reached.
+- The step function exits when the ticket is closed, or the final escalation `urgent` wait time has passed.
 
 ## Set up
 
@@ -78,14 +78,14 @@ for instructions on where to find these go to [Integrating Zeddesk with Event Br
 
 ## Running the application
 
-Once set up is complete, simply create a ticket in Zendesk and see it's tag and priority update over the course of the step function's lifecycle.
+Once set up is complete, simply create a ticket in Zendesk and see it's tag and priority update over the course of the step function's life cycle.
 
-## Integrating Zeddesk with Event Bridge
+## Integrating Zendesk with Event Bridge
 
 - Follow these instructions to create a Zendesk Event bus.
 - [connect Zendesk to aws Eventbridge](https://support.zendesk.com/hc/en-us/community/posts/360033236454-Sending-Zendesk-events-to-Amazon-EventBridge-)
   Create a new Rule for the event bus.
-    - Select Partner integation > Select Zendesk
+    - Select Partner integration > Select Zendesk
     - Edit the event pattern with the JSON script below:
          ```javascript
         {
@@ -98,7 +98,7 @@ Once set up is complete, simply create a ticket in Zendesk and see it's tag and 
         }
         ```
   - Select the Zendesk event bus.
-  - Select Step Funtion State Machines as the target.
+  - Select Step Function State Machines as the target.
   - Select the new Sate machine.
   - Create A new role for this resource.
   - Make sure the rule is enabled.
