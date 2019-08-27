@@ -15,7 +15,7 @@
   - [Integrating Zendesk with Event Bridge](#integrating-zendesk-with-event-bridge)
 
 # Intro
-Use Event Bridge to integrate Zendesk with AWS for automated ticket analysis and escalation.  This application "listens" for a ticket creation event from Zendesk, analyses the ticket for negative sentiment, tags the ticket accordingly and invokes an automated workflow that escalates the ticket's priority according to your SLA wait times.
+This application "listens" for a ticket creation event from Zendesk, analyses the ticket for negative sentiment, tags the ticket accordingly and invokes an automated workflow (Step function) that escalates the ticket's priority according to your SLA wait times.
 
 Important: this application uses various AWS services and there are costs associated with these services after the Free Tier usage - please see the [AWS  pricing page](https://aws.amazon.com/pricing/) for details.  This application also requires a Zendesk account.
 
@@ -38,11 +38,12 @@ Important: this application uses various AWS services and there are costs associ
 ## Requirements
 
 - AWS CLI already configured with Administrator permission
+- Zendesk account with Event bridge integration enabled.
 
 ## Installation Instructions
 
 1. [Create an AWS account](https://portal.aws.amazon.com/gp/aws/developer/registration/index.html) if you do not already have one and login.
-2. [Create a Zendesk account](https://www.zendesk.com/register) and activate the Event Bridge via [this registration form](https://docs.google.com/forms/d/e/1FAIpQLSd_UXeXV5L7vGIyRY6gSL64pu2SS-CmquxNusex60QGR1d_TQ/viewform)
+2. [Create a Zendesk account](https://www.zendesk.com/register) and activate the Event Bridge integration via [this registration form](https://docs.google.com/forms/d/e/1FAIpQLSd_UXeXV5L7vGIyRY6gSL64pu2SS-CmquxNusex60QGR1d_TQ/viewform)
 3. Go to the app's page on the [Serverless Application Repository](https://serverlessrepo.aws.amazon.com/applications/) and click "Deploy"
 4. Provide the required app parameters (see parameter details below) and click "Deploy"
 
@@ -78,19 +79,19 @@ for instructions on where to find these go to [Integrating Zendesk with Event Br
 
 ## Running the application
 
-Once set up is complete, simply create a ticket in Zendesk and see it's tag and priority update over the course of the step function's life cycle.
+Once set up is complete, create a ticket in Zendesk and see it's tag and priority update over the course of the step function's life cycle.
 
 ## Integrating Zendesk with Event Bridge
 
 - Follow these instructions to create a Zendesk Event bus.
-- [connect Zendesk to aws Eventbridge](https://support.zendesk.com/hc/en-us/community/posts/360033236454-Sending-Zendesk-events-to-Amazon-EventBridge-)
+- [connect Zendesk to aws EventBridge](https://support.zendesk.com/hc/en-us/community/posts/360033236454-Sending-Zendesk-events-to-Amazon-EventBridge-)
   Create a new Rule for the event bus.
     - Select Partner integration > Select Zendesk
     - Edit the event pattern with the JSON script below:
          ```javascript
         {
             "account": [
-                "{YourAccountNumber}"
+                "{YourAWSAccountNumber}"
             ],
             "detail-type": [
                 "Support Ticket: Ticket Created"
