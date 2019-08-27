@@ -105,5 +105,4 @@ Once set up is complete, create a ticket in Zendesk and see it's tag and priorit
   - Make sure the rule is enabled.
 
 Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved.
-
 SPDX-License-Identifier: MIT-0
