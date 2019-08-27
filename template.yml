@@ -9,15 +9,15 @@ Description: >
 Metadata:
   AWS::ServerlessRepo::Application:
     Name: Zendesk Event Bridge integration
-    Description: This application analyses Zendesk tickets for negative sentiment categorises them as such and applies an automated customizable esculation timeframe.
+    Description: This application analyses Zendesk tickets for negative sentiment, tags them as 'negative' and applies a customizable escalation time frame.
     Author: Benjamin Smith
     SpdxLicenseId: MIT-0
     LicenseUrl: LICENSE
     ReadmeUrl: README.md
     Labels: ['zendesk', 'moderation', 'sentiment', 'lambda','event Bridge','step functions']
-    HomePageUrl: https://github.com/bls20AWS/severless-ticket-sentiment-analysys-and-automated-esculation
+    HomePageUrl: https://github.com/bls20AWS/severless-ticket-sentiment-analysys-and-automated-escalation
     SemanticVersion: 1.0.0
-    SourceCodeUrl: https://github.com/bls20AWS/severless-ticket-sentiment-analysys-and-automated-esculation/tree/1.0.0
+    SourceCodeUrl: https://github.com/bls20AWS/severless-ticket-sentiment-analysys-and-automated-escalation/tree/1.0.0
 
   
 ##########################################################################
@@ -50,7 +50,7 @@ Parameters:
     Type: AWS::SSM::Parameter::Value<String>
     Default: ZenDeskDomain
 ##########################################################################
-#  Lambda Environment Params : Esculation times                          #
+#  Lambda Environment Params : Escalation times                          #
 ########################################################################## 
   SLANUrgentWait:
     Description: Urgent priority SLA wait time
@@ -141,7 +141,7 @@ Resources:
       Properties:
         DefinitionString: !Sub |
                 {
-                   "Comment": "Understand the ticket sentiment, apply tags and check back when answers to ensure SLA's are met",
+                   "Comment": "Understand the ticket sentiment, apply tags and check back when answered to ensure SLA's are met",
                    "StartAt": "GetSentiment",
                    "States": {
                      "GetSentiment": {
@@ -196,7 +196,7 @@ Resources:
                          {
                            "Variable": "$.priority",
                            "StringEquals": "urgent",
-                           "Next": "FinalEsculationState"
+                           "Next": "FinalEscalationState"
                          }
                        ],
                         "Default": "waitSLA1"
@@ -204,12 +204,12 @@ Resources:
                      },
                      
                      
-                    "FinalEsculationState": {
-                            "Comment" : "Ticket cannot be esculated further",
+                    "FinalEscalationState": {
+                            "Comment" : "Ticket cannot be escalated further",
                             "Type": "Succeed"
                         },
                      
-                     "EsculatePriority": {
+                     "EscalatePriority": {
                          "Type" : "Task",
                          "Resource": "${ZenDeskDemoSetPriority.Arn}",
                          "InputPath":  "$",
@@ -220,20 +220,20 @@ Resources:
                      "SLANormalWait": {
                          "Type": "Wait",
                          "Seconds": ${SLANormalWait},
-                         "Next": "EsculatePriority"
+                         "Next": "EscalatePriority"
                        },
                        
                        "SLAHighWait": {
                          "Type": "Wait",
                          "Seconds": ${SLAHighWait},
-                         "Next": "EsculatePriority"
+                         "Next": "EscalatePriority"
                        },
                        
                        
                        "SLAUrgentWait": {
                          "Type": "Wait",
                          "Seconds":${SLAUrgentWait},
-                         "Next": "EsculatePriority"
+                         "Next": "EscalatePriority"
                        },
 
                      "isClosed": {
@@ -251,8 +251,8 @@ Resources:
                      "ClosedOrNotNegative": {
                          "Type": "Pass",
                          "Result": {
-                           "x-datum": 0.381018,
-                           "y-datum": 622.2269926397355
+                           "x-datum": 1,
+                           "y-datum": 1
                          },
                          "ResultPath": "$.coords",
                          "End": true
