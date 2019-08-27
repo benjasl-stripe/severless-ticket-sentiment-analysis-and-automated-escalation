@@ -52,11 +52,11 @@ Parameters:
 ##########################################################################
 #  Lambda Environment Params : Escalation times                          #
 ########################################################################## 
-  SLANUrgentWait:
+  SLAUrgentWait:
     Description: Urgent priority SLA wait time
     Type: String
     Default: 120
-  SLAHighlWait:
+  SLAHighWait:
     Description: High priority SLA wait time
     Type: String
     Default: 120
