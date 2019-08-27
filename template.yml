@@ -10,7 +10,7 @@ Metadata:
   AWS::ServerlessRepo::Application:
     Name: Zendesk Event Bridge integration
     Description: This application analyses Zendesk tickets for negative sentiment categorises them as such and applies an automated customizable esculation timeframe.
-    Author: Ben Smith
+    Author: Benjamin Smith
     SpdxLicenseId: MIT-0
     LicenseUrl: LICENSE
     ReadmeUrl: README.md
