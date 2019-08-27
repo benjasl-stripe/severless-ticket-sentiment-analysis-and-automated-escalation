@@ -42,7 +42,7 @@ Important: this application uses various AWS services and there are costs associ
 ## Installation Instructions
 
 1. [Create an AWS account](https://portal.aws.amazon.com/gp/aws/developer/registration/index.html) if you do not already have one and login.
-2. [Create a Zendesk account](https://portal.aws.amazon.com/gp/aws/developer/registration/index.html) and activate the Event Bridge 
+2. [Create a Zendesk account](https://www.zendesk.com/register) and activate the Event Bridge via [this registration form](https://docs.google.com/forms/d/e/1FAIpQLSd_UXeXV5L7vGIyRY6gSL64pu2SS-CmquxNusex60QGR1d_TQ/viewform)
 3. Go to the app's page on the [Serverless Application Repository](https://serverlessrepo.aws.amazon.com/applications/) and click "Deploy"
 4. Provide the required app parameters (see parameter details below) and click "Deploy"
 
