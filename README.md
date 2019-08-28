@@ -101,7 +101,7 @@ Once set up is complete, create a ticket in Zendesk and see it's tag and priorit
   - Select the Zendesk event bus.
   - Select Step Function State Machines as the target.
   - Select the new Sate machine.
-  - Select 'Create A new role for this resource'.
+  - Select `Create A new role for this resource`.
   - Make sure the rule is enabled.
 
 Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved.
