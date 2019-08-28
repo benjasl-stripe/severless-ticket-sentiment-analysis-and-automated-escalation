@@ -85,8 +85,8 @@ Once set up is complete, create a ticket in Zendesk and see it's tag and priorit
 
 - Follow these instructions to create a Zendesk Event bus.
 - [connect Zendesk to aws EventBridge](https://support.zendesk.com/hc/en-us/community/posts/360033236454-Sending-Zendesk-events-to-Amazon-EventBridge-)
-  Create a new Rule for the event bus.
-    - Select Partner integration > Select Zendesk
+- Create a new Rule for the event bus.
+    - Select Partner integration > Zendesk
     - Edit the event pattern with the JSON script below:
          ```javascript
         {
@@ -101,7 +101,7 @@ Once set up is complete, create a ticket in Zendesk and see it's tag and priorit
   - Select the Zendesk event bus.
   - Select Step Function State Machines as the target.
   - Select the new Sate machine.
-  - Create A new role for this resource.
+  - Select 'Create A new role for this resource'.
   - Make sure the rule is enabled.
 
 Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved.
