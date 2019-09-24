@@ -68,7 +68,7 @@ for instructions on where to find these go to [Integrating Zendesk with Event Br
 
 ## How it works
 
-![Step Functions Ticket](screenshots/stepFunctionExample1.png)
+![Step Functions Ticket](screenshots/stepFunctionExample2.png)
 
 - This application deploys 4 lambda functions that are orchestrated via a single step function.
 - The step function's execution is triggered when a ticket is created via an event bridge integration with Zendesk.
