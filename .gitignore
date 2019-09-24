@@ -41,6 +41,11 @@ coverage
 # Grunt intermediate storage (http://gruntjs.com/creating-plugins#storing-task-files)
 .grunt
 
+
+# Serverless Application repository specific Template
+template_sar.yml
+
+
 # Bower dependency directory (https://bower.io/)
 bower_components
 
