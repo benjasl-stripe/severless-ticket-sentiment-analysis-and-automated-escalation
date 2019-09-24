@@ -1,6 +1,6 @@
 # Automated ticket analysis and escalation
 
-![Zendesk Ticket](screenshots/zendeskExample1.png)
+![Zendesk Ticket](screenshots/zen_example_md.gif)
 
 - [Automated ticket analysis and escalation](#automated-ticket-analysis-and-escalation)
 - [Intro](#intro)
@@ -88,7 +88,7 @@ for instructions on where to find these go to [Integrating Zendesk with Event Br
 Once set up is complete, create a ticket in Zendesk and see it's tag and priority update over the course of the step function's life cycle.
 
 ## Integrating Zendesk with Event Bridge
-
+![Zendesk Ticket](screenshots/zendeskExample1.png)
 - Follow these instructions to create a Zendesk Event bus.
 - [connect Zendesk to aws EventBridge](https://support.zendesk.com/hc/en-us/community/posts/360033236454-Sending-Zendesk-events-to-Amazon-EventBridge-)
 - Create a new Rule for the event bus.
