@@ -23,13 +23,19 @@ Important: this application uses various AWS services and there are costs associ
 .
 ├── README.MD                       <-- This instructions file
 ├── screenshots                     <-- Screenshots
-├── nodejs                          <-- dir for the node application
-│   └── lambdas                     <-- dir for the lambda functions
+└── lambdas                         <-- dir for the lambda functions
+│   └── getFullTicket               <-- dir for the GettFullTicket Lambda Function
 │   │   └── getFullTicket.js        <-- lambda function, uses Zendesk API to return Full ticket data
+│   │   └── package.json            <-- NodeJS dependencies and scripts for this function
+│   └── getSentiment                <-- dir for the getSentiment Lambda Function
 │   │   └── getSentiment.js         <-- lambda function, invokes Comprehend:DetectSentiment
+│   │   └── package.json            <-- NodeJS dependencies and scripts for this function
+│   └── setPriority                 <-- dir for the setPriority Lambda Function
 │   │   └── setPriority.js          <-- lambda function, uses Zendesk api to update ticket priority
+│   │   └── package.json            <-- NodeJS dependencies and scripts for this function
+│   └── setTags                     <-- dir for the setTags Lambda Function
 │   │   └── setTags.js              <-- lambda function, uses Zendesk api to update ticket tags
-│   └── package.json                <-- NodeJS dependencies and scripts
+│   │   └── package.json            <-- NodeJS dependencies and scripts for this function
 ├── template.yml                    <-- SAM template
 ├── buildspec.yml                   <-- CodeBuild template
 ├── LICENSE                         <-- MIT license file
