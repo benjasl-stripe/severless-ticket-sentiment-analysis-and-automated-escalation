@@ -6,7 +6,6 @@
   "author": "SAM CLI",
   "license": "MIT",
   "dependencies": {
-    "aws-sdk": "^2.504.0",
     "axios": "^0.18.0"
   },
   "scripts": {},

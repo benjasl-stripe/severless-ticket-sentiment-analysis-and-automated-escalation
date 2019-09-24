@@ -80,8 +80,8 @@ Resources:
     ZenDeskDemoGetFullTicket:
         Type: AWS::Serverless::Function # Function Resource: 
         Properties:
-            CodeUri: nodejs
-            Handler: lambdas/getFullTicket.handler
+            CodeUri: lambdas/getFullTicket
+            Handler: getFullTicket.handler
             Runtime: nodejs10.x
             Role:
                 Fn::GetAtt:
@@ -95,8 +95,8 @@ Resources:
     ZenDeskDemoGetSentiment:
         Type: AWS::Serverless::Function # Function Resource: 
         Properties:
-            CodeUri: nodejs
-            Handler: lambdas/getSentiment.handler
+            CodeUri: lambdas/getSentiment
+            Handler: getSentiment.handler
             Runtime: nodejs10.x
             Role:
                 Fn::GetAtt:
@@ -106,8 +106,8 @@ Resources:
     ZenDeskDemoSetTags:
         Type: AWS::Serverless::Function # Function Resource: 
         Properties:
-            CodeUri: nodejs
-            Handler: lambdas/setTags.handler
+            CodeUri: lambdas/setTags
+            Handler: setTags.handler
             Runtime: nodejs10.x
             Role:
                 Fn::GetAtt:
@@ -121,8 +121,8 @@ Resources:
     ZenDeskDemoSetPriority:
         Type: AWS::Serverless::Function # Function Resource: 
         Properties:
-            CodeUri: nodejs
-            Handler: lambdas/setPriority.handler
+            CodeUri: lambdas/setPriority
+            Handler: setPriority.handler
             Runtime: nodejs10.x
             Role:
                 Fn::GetAtt:
@@ -142,16 +142,26 @@ Resources:
         DefinitionString: !Sub |
                 {
                    "Comment": "Understand the ticket sentiment, apply tags and check back when answered to ensure SLA's are met",
-                   "StartAt": "GetSentiment",
+                   "StartAt": "FullTicketInfo",
                    "States": {
+
+                      "FullTicketInfo": {
+                       "Type" : "Task",
+                       "Resource": "${ZenDeskDemoGetFullTicket.Arn}",
+                       "InputPath":  "$.detail.ticket_event.ticket",
+                       "ResultPath": "$",
+                       "Next": "GetSentiment"
+                     },
+
                      "GetSentiment": {
                        "Type": "Task",
                        "Resource": "${ZenDeskDemoGetSentiment.Arn}",
-                       "InputPath": "$.detail.ticket_event.ticket.raw_subject",
-                       "ResultPath": "$.detail.ticket_event.ticket.sentiment",
-                       "OutputPath": "$.detail.ticket_event.ticket",
+                       "InputPath": "$.raw_subject",
+                       "ResultPath": "$.sentiment",
+                       "OutputPath": "$",
                        "Next": "isNegative"
                      },
+
                      "isNegative": {
                        "Type" : "Choice",
                        "Choices": [
@@ -164,18 +174,13 @@ Resources:
                        "Default": "ClosedOrNotNegative"
                      },
                      
-                     "FullTicketInfo": {
-                       "Type" : "Task",
-                       "Resource": "${ZenDeskDemoGetFullTicket.Arn}",
-                       "InputPath":  "$",
-                       "ResultPath": "$",
-                       "Next": "setTags"
-                     },
+                    
                  
                      "setTags": {
                        "Type" : "Task",
                        "Resource": "${ZenDeskDemoSetTags.Arn}",
-                       "ResultPath": "$.event.detail.ticket_event.ticket",
+                       "ResultPath": "$.tags",
+                       "OutputPath": "$",
                        "Next": "isClosed"
                      },
                      

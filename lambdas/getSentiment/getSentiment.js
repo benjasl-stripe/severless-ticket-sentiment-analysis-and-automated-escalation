@@ -2,9 +2,6 @@ var AWS = require('aws-sdk');
 var comprehend = new AWS.Comprehend({apiVersion: '2017-11-27'});        
 
 exports.handler = async(event, context) => {
- 
-    console.log(JSON.stringify(event.detail));
-    //const subject = event.detail.ticket_event.ticket.raw_subject;
     const subject = event;
     var params =    {  LanguageCode: 'en', /* required */
                         Text: subject /* required */

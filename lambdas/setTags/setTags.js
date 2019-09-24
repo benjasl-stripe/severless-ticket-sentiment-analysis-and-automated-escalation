@@ -2,7 +2,7 @@ const axios = require('axios')
 exports.handler = async (event) => {
 
             try {
-                const res = await axios({
+                const response = await axios({
                     method:"post",
                     url:`https://${process.env.ZenDeskDomain}.com/api/v2/tickets/${event.id}/tags.json`,
                     auth:{
@@ -12,17 +12,13 @@ exports.handler = async (event) => {
                     data: {
                      "tags": ['negative']
                     }
-                });
-                console.log(res.data.tags)
+                })
+                const results = response.data
                 return {
                     statusCode: 200,
-                    body: JSON.stringify(data)
+                    body: results
                 }
-            } catch (e) {
-                console.log(e)
-                return {
-                    statusCode: 400,
-                    body: JSON.stringify(e)
-                }
-            }
+            } catch (err) {
+		        console.error(err)
+	        }
     }
