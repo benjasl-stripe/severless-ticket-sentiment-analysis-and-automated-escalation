@@ -6,7 +6,7 @@
   "author": "SAM CLI",
   "license": "MIT",
   "dependencies": {
-    "aws-sdk": "^2.504.0"
+    "aws-sdk": "^2.1693.0"
   },
   "scripts": {},
   "devDependencies": {
